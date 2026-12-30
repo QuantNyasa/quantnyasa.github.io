@@ -1,78 +1,514 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="author" content="Albert Balakasi">
-    <meta name="description" content="Academic research profile of Albert Balakasi, focusing on financial engineering, quantitative finance, financial econometrics and emerging markets.">
-    <title>Albert Balakasi | Quantitative Finance Research</title>
+    <meta name="description" content="Academic research profile of Albert Balakasi, focusing on financial engineering, quantitative finance, financial econometrics, volatility modelling and emerging markets.">
+
+    <meta property="og:title" content="Albert Balakasi | Financial Engineering">
+    <meta property="og:description" content="Research in quantitative finance, financial econometrics and emerging markets.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://quantnyasa.github.io/">
+
+    <title>Albert Balakasi | Financial Engineering & Quantitative Research</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            color: #263445;
+            background: #f5f7fa;
+            line-height: 1.7;
+        }
+
+        a {
+            color: #245b91;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Header */
+
+        .hero {
+            background: #10243a;
+            color: white;
+            padding: 65px 24px;
+        }
+
+        .hero-content {
+            max-width: 960px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .profile-photo {
+            width: 155px;
+            height: 155px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+            border: 3px solid #d0dce8;
+            flex-shrink: 0;
+        }
+
+        .name {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #c5d5e5;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 43px);
+            line-height: 1.2;
+            font-weight: normal;
+            margin-bottom: 17px;
+        }
+
+        .hero-description {
+            color: #d0dce8;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+        }
+
+        /* Navigation */
+
+        .navigation {
+            background: white;
+            border-bottom: 1px solid #e1e6ec;
+        }
+
+        .nav-content {
+            max-width: 960px;
+            margin: auto;
+            padding: 15px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+        }
+
+        .nav-content a {
+            color: #40536a;
+        }
+
+        /* Main content */
+
+        main {
+            max-width: 960px;
+            margin: 55px auto;
+            padding: 0 24px;
+        }
+
+        section {
+            margin-bottom: 55px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: normal;
+            color: #142e49;
+            border-bottom: 1px solid #dce3ea;
+            padding-bottom: 12px;
+            margin-bottom: 23px;
+        }
+
+        /* About */
+
+        .about-text {
+            max-width: 780px;
+            font-size: 17px;
+            color: #435266;
+        }
+
+        /* Research publication */
+
+        .research-card {
+            background: white;
+            border: 1px solid #e1e6ec;
+            border-radius: 5px;
+            padding: 32px;
+            box-shadow: 0 3px 12px rgba(20, 46, 73, 0.04);
+        }
+
+        .paper-type {
+            display: inline-block;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #245b91;
+            background: #edf3f9;
+            padding: 5px 10px;
+            margin-bottom: 18px;
+        }
+
+        .research-card h3 {
+            font-size: 24px;
+            line-height: 1.4;
+            font-weight: normal;
+            color: #142e49;
+            margin-bottom: 15px;
+        }
+
+        .authors {
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            color: #68788a;
+            margin-bottom: 28px;
+        }
+
+        .abstract-label {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #40536a;
+            margin-bottom: 9px;
+        }
+
+        .abstract {
+            font-size: 15px;
+            color: #435266;
+            margin-bottom: 26px;
+            text-align: justify;
+        }
+
+        .paper-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+        }
+
+        .paper-links a {
+            display: inline-block;
+            background: #173b5e;
+            color: white;
+            padding: 10px 17px;
+            border-radius: 3px;
+        }
+
+        .paper-links a.secondary {
+            background: #edf2f7;
+            color: #244b70;
+        }
+
+        .doi {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #718096;
+        }
+
+        /* Research interests */
+
+        .interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .interest {
+            background: white;
+            border: 1px solid #dce3ea;
+            padding: 8px 14px;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            color: #40536a;
+        }
+
+        /* Footer */
+
+        footer {
+            border-top: 1px solid #e1e6ec;
+            background: white;
+            padding: 25px 24px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #7b8794;
+        }
+
+        .footer-content {
+            max-width: 960px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* Mobile layout */
+
+        @media (max-width: 600px) {
+
+            .hero {
+                padding: 42px 22px;
+            }
+
+            .hero-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 22px;
+            }
+
+            .profile-photo {
+                width: 125px;
+                height: 125px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            main {
+                margin: 38px auto;
+            }
+
+            .research-card {
+                padding: 21px;
+            }
+
+            .research-card h3 {
+                font-size: 21px;
+            }
+
+            .abstract {
+                text-align: left;
+            }
+
+            .nav-content {
+                gap: 18px;
+            }
+        }
+
+    </style>
 </head>
 
 <body>
-    <header>
-        <h1>Albert Balakasi</h1>
-        <p>Financial Engineering | Quantitative Finance | Financial Econometrics</p>
+
+    <!-- Header -->
+
+    <header class="hero">
+
+        <div class="hero-content">
+
+            <img
+                src="images/profile.jpg"
+                alt="Portrait of Albert Balakasi"
+                class="profile-photo"
+            >
+
+            <div class="hero-text">
+
+                <div class="name">Albert Balakasi</div>
+
+                <h1>
+                    Financial Engineering<br>
+                    & Quantitative Research
+                </h1>
+
+                <p class="hero-description">
+                    Financial Econometrics · Volatility Modelling · Emerging Markets
+                </p>
+
+            </div>
+
+        </div>
+
     </header>
 
+
+    <!-- Navigation -->
+
+    <nav class="navigation">
+
+        <div class="nav-content">
+
+            <a href="#about">About</a>
+
+            <a href="#research">Research</a>
+
+            <a href="#interests">Research Interests</a>
+
+            <a href="https://github.com/QuantNyasa"
+               target="_blank"
+               rel="noopener">
+                GitHub
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Main content -->
+
     <main>
-        <section>
-            <h2>About</h2>
-            <p>
+
+        <!-- About -->
+
+        <section id="about">
+
+            <h2 class="section-title">About</h2>
+
+            <p class="about-text">
                 I am a financial engineering researcher interested in
                 quantitative finance, financial econometrics, volatility
-                modelling and emerging financial markets.
+                modelling and emerging financial markets. My research
+                focuses on applying statistical and computational methods
+                to understand financial market behaviour and risk.
             </p>
+
         </section>
 
-        <section>
-            <h2>Research</h2>
 
-            <article>
+        <!-- Research -->
+
+        <section id="research">
+
+            <h2 class="section-title">Research</h2>
+
+            <article class="research-card">
+
+                <span class="paper-type">
+                    Working Paper · 2026
+                </span>
+
                 <h3>
                     Modelling and Forecasting Volatility in Emerging Markets
                     Using GARCH-Family Models: The Case of the Malawi All
                     Share Index
                 </h3>
 
-                <p>
-                    <strong>Authors:</strong>
-                    Albert Balakasi, Joel Muchemeranwa and Tobias Owino
+                <p class="authors">
+                    Albert Balakasi · Joel Muchemeranwa · Tobias Owino
                 </p>
 
-                <p>
-                    <strong>Publication type:</strong> Working paper
+                <p class="abstract-label">Abstract</p>
+
+                <p class="abstract">
+                    The Malawi Stock Exchange was reported as Africa’s
+                    best-performing stock market in 2025, with the Malawi
+                    All Share Index (MASI) recording a return of 247.63%.
+                    However, the subsequent market decline highlights the
+                    importance of understanding and measuring financial
+                    market risk. This study investigates the estimation
+                    and forecasting of MASI volatility using 1,850 daily
+                    observations from June 2018 to November 2026. We
+                    compare 148 GARCH-family model specifications with
+                    alternative innovation distributions, evaluating
+                    their performance using likelihood-based information
+                    criteria and out-of-sample loss functions. The results
+                    identify the APARCH(1,1,1) model with skewed Student-t
+                    innovations as the preferred specification under
+                    the QLIKE loss function.
                 </p>
 
-                <p>
-                    <strong>Abstract:</strong>
-                    The Malawi Stock Exchange was reported as Africa’s best-performing stock market in 2025. The Malawi All Share Index (MASI) yielded a 247.63% return. However, as of 2026, the index has experienced a continuous decline. This poses a great risk to the investment community, necessitating further research to map the market risk terrain. We seek to identify the best model for estimating and forecasting volatility of MASI and report its dynamics. Using 1,850 daily MASI observations from June 2018 to November 2026, we compared 148 GARCH-family models with varying distributions based on MASI's return, which is highly leptokurtic, skewed, and fat-tailed. Grid search was employed to determine the best order for the models. We evaluated the best-performing models based on likelihood, AIC, BIC, and out-of-sample performance. APARCH (1,1,1) with skewed Student-t innovations yields significant parameters with lower MAE, RMSE, and QLIKE out-of-sample.
-                </p>
+                <div class="paper-links">
 
-                <p>
-                    <strong>DOI:</strong>
+                    <a
+                        href="https://doi.org/10.5281/zenodo.25795637"
+                        target="_blank"
+                        rel="noopener">
+                        Read Working Paper ↗
+                    </a>
+
+                    <a
+                        class="secondary"
+                        href="https://github.com/QuantNyasa/MScFE-Capstone-Project"
+                        target="_blank"
+                        rel="noopener">
+                        View Research Code ↗
+                    </a>
+
+                </div>
+
+                <p class="doi">
+                    DOI:
                     <a href="https://doi.org/10.5281/zenodo.25795637">
                         10.5281/zenodo.25795637
                     </a>
                 </p>
 
-                <p>
-                    <a href="https://doi.org/10.5281/zenodo.25795637">
-                        View working paper
-                    </a>
-                </p>
-
-                <p>
-                    <a href="https://github.com/QuantNyasa/MScFE-Capstone-Project">
-                        View research repository
-                    </a>
-                </p>
             </article>
+
         </section>
+
+
+        <!-- Research interests -->
+
+        <section id="interests">
+
+            <h2 class="section-title">Research Interests</h2>
+
+            <div class="interests">
+
+                <span class="interest">Quantitative Finance</span>
+
+                <span class="interest">Financial Econometrics</span>
+
+                <span class="interest">Volatility Modelling</span>
+
+                <span class="interest">Financial Risk</span>
+
+                <span class="interest">Emerging Markets</span>
+
+            </div>
+
+        </section>
+
     </main>
 
+
+    <!-- Footer -->
+
     <footer>
-        <p>© 2026 Albert Balakasi</p>
+
+        <div class="footer-content">
+
+            <span>© 2026 Albert Balakasi</span>
+
+            <span>
+                <a href="https://github.com/QuantNyasa">
+                    GitHub Profile
+                </a>
+
+                ·
+
+                <a href="mailto:albsjr50@gmail.com">
+                    Email
+                </a>
+            </span>
+
+        </div>
+
     </footer>
+
 </body>
 </html>
